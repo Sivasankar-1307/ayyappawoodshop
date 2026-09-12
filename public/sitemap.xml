@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ayyappawoodshop.vercel.app/</loc>
+    <lastmod>2026-09-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ayyappawoodshop.vercel.app/assets/logo.jpeg</image:loc>
+      <image:title>Ayyappa Wood Shop Colachel Logo</image:title>
+      <image:caption>Ayyappa Wood Shop - Trusted Quality Timber Supplier in Colachel, Panaivilai, Kanyakumari</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ayyappawoodshop.vercel.app/assets/teak_wood.jpg</image:loc>
+      <image:title>Teak Wood Supplier Ayyappa Wood Shop</image:title>
+      <image:caption>Teak wood for house doors and frames at Ayyappa Wood Shop</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ayyappawoodshop.vercel.app/assets/malaysian_vengai_wood.jpg</image:loc>
+      <image:title>Malaysian Vengai Timber Ayyappa Wood Shop</image:title>
+      <image:caption>Heavy structural Malaysian Vengai wood at Ayyappa Wood Shop Colachel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ayyappawoodshop.vercel.app/assets/jackfruit_wood.jpg</image:loc>
+      <image:title>Jackfruit Wood Ayyappa Wood Shop</image:title>
+      <image:caption>Traditional Jackfruit timber at Ayyappa Wood Shop Panaivilai</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ayyappawoodshop.vercel.app/assets/naattu_vengai_wood.jpg</image:loc>
+      <image:title>Naattu Vengai Timber Ayyappa Wood Shop</image:title>
+      <image:caption>Local Naattu Vengai timber at Ayyappa Wood Shop Kanyakumari</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ayyappawoodshop.vercel.app/assets/neem_wood.jpg</image:loc>
+      <image:title>Neem Wood Ayyappa Wood Shop</image:title>
+      <image:caption>Termite resistant Neem wood planks at Ayyappa Wood Shop</image:caption>
+    </image:image>
+  </url>
+</urlset>

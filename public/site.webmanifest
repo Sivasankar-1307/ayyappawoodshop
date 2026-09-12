@@ -1,0 +1,21 @@
+{
+  "name": "Ayyappa Wood Shop",
+  "short_name": "Ayyappa WoodShop",
+  "description": "Trusted Timber & Wood Supplier in Panaivilai, Colachel, Kanyakumari. Teak, Malaysian Vengai, Jackfruit, Naattu Vengai & Neem wood.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1C120C",
+  "theme_color": "#24150E",
+  "icons": [
+    {
+      "src": "/assets/logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/assets/logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
