@@ -86,84 +86,84 @@ export const WOOD_VARIETIES = [
 export const GALLERY_IMAGES = [
   {
     id: 1,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.31.52 AM.jpeg",
+    url: "/assets/gallery_01.jpg",
     title: "Timber Log Stacks",
     category: "Logs & Sourced Timber",
     description: "Heavy timber logs stored in our Panaivilai yard ready for sizing."
   },
   {
     id: 2,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.31.54 AM.jpeg",
+    url: "/assets/gallery_02.jpg",
     title: "Raw Wood Log Sizing",
     category: "Logs & Sourced Timber",
     description: "Inspecting thick timber logs for door frames and structural beams."
   },
   {
     id: 3,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.31.55 AM.jpeg",
+    url: "/assets/gallery_03.jpg",
     title: "Quality Wood Selection",
     category: "Yard Operations",
     description: "Hand-picked wood logs selected for house construction projects."
   },
   {
     id: 4,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.31.56 AM.jpeg",
+    url: "/assets/gallery_04.jpg",
     title: "Sawn Planks Stack",
     category: "Sawn Planks",
     description: "Precision sawn wood planks stacked and seasoned for carpentry."
   },
   {
     id: 5,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.31.57 AM.jpeg",
+    url: "/assets/gallery_05.jpg",
     title: "Hardwood Timber Stock",
     category: "Sawn Planks",
     description: "Vengai and Teak wood sections ready for customer dispatch."
   },
   {
     id: 6,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.32.00 AM.jpeg",
+    url: "/assets/gallery_06.jpg",
     title: "Heavy Structural Logs",
     category: "Logs & Sourced Timber",
     description: "Large diameter wood logs suitable for custom cut orders."
   },
   {
     id: 7,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.32.27 AM.jpeg",
+    url: "/assets/gallery_07.jpg",
     title: "Shop Yard Storage",
     category: "Yard Operations",
     description: "Ayyappa WoodShop physical storage yard in Colachel area."
   },
   {
     id: 8,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.32.28 AM.jpeg",
+    url: "/assets/gallery_08.jpg",
     title: "Sawmill & Cutting Area",
     category: "Yard Operations",
     description: "On-site log processing and wood handling facilities."
   },
   {
     id: 9,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.32.30 AM.jpeg",
+    url: "/assets/gallery_09.jpg",
     title: "Timber Beam Sizing",
     category: "Sawn Planks",
     description: "Cut timber beams prepared for house roofing and frames."
   },
   {
     id: 10,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.32.31 AM.jpeg",
+    url: "/assets/gallery_10.jpg",
     title: "Natural Grain Inspection",
     category: "Wood Inspection",
     description: "Checking natural grain patterns for premium door joinery."
   },
   {
     id: 11,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.32.32 AM.jpeg",
+    url: "/assets/gallery_11.jpg",
     title: "Wood Planks Collection",
     category: "Sawn Planks",
     description: "Sawn planks arranged by wood variety and dimension."
   },
   {
     id: 12,
-    url: "/assets/WhatsApp Image 2026-09-11 at 10.32.35 AM.jpeg",
+    url: "/assets/gallery_12.jpg",
     title: "Customer Dispatch Yard",
     category: "Yard Operations",
     description: "Wood stock ready for loading and local delivery around 629251."

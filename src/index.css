@@ -620,22 +620,8 @@ section[id] {
   padding: 0.85rem;
   border-radius: var(--border-radius-sm);
   font-weight: 700;
-.mobile-wa-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  background-color: var(--color-whatsapp);
-  color: white;
-  padding: 0.85rem;
-  border-radius: var(--border-radius-sm);
-  font-weight: 700;
   font-size: 0.95rem;
   box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
-}
-  padding: 0.8rem;
-  border-radius: var(--border-radius-sm);
-  font-weight: 700;
 }
 
 /* Announcement Ticker Bar (Between Navbar & Hero) */
@@ -1049,8 +1035,15 @@ section[id] {
 
 .varieties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .varieties-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
 }
 
 .wood-card {
@@ -1213,8 +1206,15 @@ section[id] {
 
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .why-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+  }
 }
 
 .why-card {
@@ -1666,8 +1666,15 @@ section[id] {
 
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
 }
 
 .review-card {
@@ -2713,6 +2720,246 @@ section[id] {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   ENHANCED MOBILE RESPONSIVE ALIGNMENT OVERRIDES (< 768px & < 480px)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  /* Section Vertical Gaps */
+  .about-section,
+  .varieties-section,
+  .why-section,
+  .gallery-section,
+  .reviews-section,
+  .delivery-section,
+  .contact-section {
+    padding: 3.5rem 0;
+  }
+
+  .section-header-center {
+    margin-bottom: 2.25rem;
+  }
+
+  /* Hero Section Alignment */
+  .hero-section {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .hero-container {
+    gap: 2.25rem;
+  }
+
+  .hero-location-badge {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-floating-badge {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    gap: 0.65rem;
+  }
+
+  .floating-badge-title {
+    font-size: 0.85rem;
+  }
+
+  .floating-badge-sub {
+    font-size: 0.72rem;
+  }
+
+  /* About Grid */
+  .about-grid {
+    gap: 2.5rem;
+  }
+
+  .about-quote-box {
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0;
+  }
+
+  .about-quote-text {
+    font-size: 0.95rem;
+  }
+
+  /* Delivery Banner Card Mobile Padding */
+  .delivery-card-banner {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .delivery-grid {
+    gap: 2rem;
+  }
+
+  /* Contact Stack & Form */
+  .contact-grid {
+    gap: 2.25rem;
+  }
+
+  .contact-card {
+    padding: 1.15rem 1rem;
+    gap: 0.85rem;
+  }
+
+  .contact-phone-link {
+    font-size: 1.1rem;
+  }
+
+  .inquiry-form-card {
+    padding: 1.75rem 1.25rem;
+  }
+
+  /* Footer Map Banner */
+  .map-info-banner {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .map-directions-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .map-iframe-holder {
+    height: 250px;
+  }
+
+  .footer-body {
+    padding: 3rem 0 2rem 0;
+  }
+
+  .footer-grid {
+    gap: 2rem;
+  }
+
+  /* Lightbox Mobile Adjustments */
+  .lightbox-backdrop {
+    padding: 0.5rem;
+  }
+
+  .lightbox-content {
+    height: 94vh;
+  }
+
+  .lightbox-stage {
+    position: relative;
+    margin: 0.5rem 0;
+  }
+
+  .lightbox-image-container {
+    max-width: 100%;
+    max-height: 60vh;
+  }
+
+  .lightbox-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    padding: 0.5rem;
+    background-color: rgba(36, 21, 14, 0.85);
+  }
+
+  .lightbox-nav-btn.prev {
+    left: 0.25rem;
+  }
+
+  .lightbox-nav-btn.next {
+    right: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra Small Phone Viewports (e.g. 320px - 414px) */
+  .container {
+    padding: 0 1rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-whatsapp {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-phone-strip {
+    align-items: center;
+    text-align: center;
+  }
+
+  .phone-strip-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .phone-strip-number {
+    font-size: 1rem;
+  }
+
+  .pin-input-group {
+    flex-direction: column;
+  }
+
+  .pin-submit-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .wood-name {
+    font-size: 1.25rem;
+  }
+
+  .wood-card-body {
+    padding: 1.15rem;
+  }
+
+  .review-card {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Header Brand logo & text scale on extra narrow phones */
+  .brand-name {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-subtitle {
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+  }
+
+  .logo-frame {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mobile-header-actions {
+    gap: 0.35rem;
+  }
+
+  .mobile-quick-call-icon,
+  .mobile-quick-wa-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 
 
 

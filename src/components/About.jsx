@@ -27,7 +27,7 @@ export default function About() {
           >
             <div className="about-image-card">
               <img 
-                src="/assets/WhatsApp Image 2026-09-11 at 10.31.54 AM.jpeg" 
+                src="/assets/gallery_02.jpg" 
                 alt="Ayyappa WoodShop Timber Yard and Log Inspection" 
                 className="about-primary-img" 
               />
@@ -46,7 +46,7 @@ export default function About() {
               transition={{ duration: 0.75, delay: 0.2, ease: cinematicEase }}
             >
               <img 
-                src="/assets/WhatsApp Image 2026-09-11 at 10.32.27 AM.jpeg" 
+                src="/assets/gallery_07.jpg" 
                 alt="Ayyappa WoodShop Storage Yard" 
                 className="about-secondary-img" 
               />
