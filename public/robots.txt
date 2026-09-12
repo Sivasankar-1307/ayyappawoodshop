@@ -1,0 +1,6 @@
+# Allow all search engines to crawl Ayyappa Wood Shop website
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://ayyappawoodshop.vercel.app/sitemap.xml
