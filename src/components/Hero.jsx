@@ -111,7 +111,7 @@ export default function Hero() {
         >
           <div className="hero-image-frame cinematic-hero-frame">
             <img 
-              src="/assets/WhatsApp Image 2026-09-11 at 10.31.52 AM.jpeg" 
+              src="/assets/gallery_01.jpg" 
               alt="Ayyappa WoodShop Timber Yard Log Stock in Panaivilai Colachel" 
               className="hero-featured-img cinematic-push-in-img" 
             />
