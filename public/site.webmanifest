@@ -4,8 +4,8 @@
   "description": "Trusted Timber & Wood Supplier in Panaivilai, Colachel, Kanyakumari. Teak, Malaysian Vengai, Jackfruit, Naattu Vengai & Neem wood.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1C120C",
-  "theme_color": "#24150E",
+  "background_color": "#F8F6F0",
+  "theme_color": "#243B2F",
   "icons": [
     {
       "src": "/assets/logo.jpeg",

@@ -1,63 +1,68 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, MessageSquare, ShieldCheck, MapPin, Truck, Trees } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/woodData';
 
 export default function Hero() {
-  const whatsappMessage = encodeURIComponent("Hello Ayyappa WoodShop, I am interested in inquiring about timber for my project.");
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start']
+  });
+  const imageParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
+
+  const whatsappMessage = encodeURIComponent(
+    'Hello Ayyappa WoodShop, I am interested in inquiring about timber for my project.'
+  );
   const whatsappUrl = `https://wa.me/91${BUSINESS_INFO.phoneNumbers[0].raw}?text=${whatsappMessage}`;
 
-  // Custom cubic-bezier easing as requested: cubic-bezier(0.22, 1, 0.36, 1)
-  const cinematicEase = [0.22, 1, 0.36, 1];
+  const editorialEase = [0.22, 1, 0.36, 1];
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 18 },
     visible: (customDelay) => ({
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.75,
+        duration: 0.7,
         delay: customDelay,
-        ease: cinematicEase
+        ease: editorialEase
       }
     })
   };
 
   return (
-    <section id="hero" className="hero-section wood-texture-bg">
+    <section id="hero" ref={heroRef} className="hero-section">
       <div className="container hero-container">
         {/* Left Column: Authentic Copy & CTAs */}
         <div className="hero-content">
-          {/* Eyebrow badge (150ms delay) */}
-          <motion.div 
+          <motion.div
             className="hero-location-badge"
-            custom={0.15}
+            custom={0.08}
             initial="hidden"
             animate="visible"
             variants={itemVariants}
           >
-            <MapPin size={16} className="badge-icon" />
+            <MapPin size={14} className="badge-icon" />
             <span>Panaivilai, Colachel • PIN 629251</span>
           </motion.div>
 
-          {/* Main Heading (300ms delay) */}
-          <motion.h1 
+          <motion.h1
             className="hero-title"
-            custom={0.30}
+            custom={0.18}
             initial="hidden"
             animate="visible"
             variants={itemVariants}
           >
-            <span style={{ display: 'block', fontSize: '0.9rem', color: '#D4AF37', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '0.4rem', fontWeight: 600 }}>
+            <span className="hero-title-kicker">
               Ayyappa Wood Shop • Panaivilai, Colachel
             </span>
-            Quality Wood for <span className="text-gold-gradient">Every Craft.</span>
+            Quality Wood for <span className="text-editorial-accent">Every Craft.</span>
           </motion.h1>
 
-          {/* Description Paragraph (450ms delay) */}
-          <motion.p 
+          <motion.p
             className="hero-description"
-            custom={0.45}
+            custom={0.28}
             initial="hidden"
             animate="visible"
             variants={itemVariants}
@@ -65,9 +70,8 @@ export default function Hero() {
             Welcome to <strong>Ayyappa Wood Shop</strong>, your trusted local timber supplier in Panaivilai, Colachel, Kanyakumari. We provide hand-selected <strong>Teak wood, Malaysian Vengai, Jackfruit wood, Naattu Vengai, Neem</strong> and custom timber for house construction, door frames, windows, and fine joinery.
           </motion.p>
 
-          {/* CTA Buttons & Phone Strip (600ms delay) */}
           <motion.div
-            custom={0.60}
+            custom={0.38}
             initial="hidden"
             animate="visible"
             variants={itemVariants}
@@ -75,22 +79,21 @@ export default function Hero() {
             <div className="hero-cta-group">
               <a href="#varieties" className="btn-primary">
                 <span>Explore Wood Varieties</span>
-                <ArrowRight size={18} />
+                <ArrowRight size={17} />
               </a>
-              <a 
+              <a
                 href={whatsappUrl}
-                target="_blank" 
+                target="_blank"
                 rel="noopener noreferrer"
                 className="btn-whatsapp"
               >
-                <MessageSquare size={18} />
+                <MessageSquare size={17} />
                 <span>WhatsApp Inquiry</span>
               </a>
             </div>
 
-            {/* Quick Direct Contacts */}
             <div className="hero-phone-strip">
-              <span className="phone-strip-label">Direct Contact & Orders:</span>
+              <span className="phone-strip-label">Direct Contact &amp; Orders:</span>
               <div className="phone-strip-links">
                 {BUSINESS_INFO.phoneNumbers.map((phone, idx) => (
                   <a key={idx} href={`tel:${phone.raw}`} className="phone-strip-number">
@@ -102,68 +105,68 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right Column: Cinematic Featured Shop Image (Starts at 0ms with push-in) */}
-        <motion.div 
+        {/* Right Column: Natural Timber Yard Showcase */}
+        <motion.div
           className="hero-media-wrapper"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.0, ease: cinematicEase }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.1, ease: editorialEase }}
         >
-          <div className="hero-image-frame cinematic-hero-frame">
-            <img 
-              src="/assets/gallery_01.jpg" 
-              alt="Ayyappa WoodShop Timber Yard Log Stock in Panaivilai Colachel" 
-              className="hero-featured-img cinematic-push-in-img" 
+          <div className="hero-image-frame">
+            <motion.img
+              src="/assets/gallery_01.jpg"
+              alt="Ayyappa WoodShop Timber Yard Log Stock in Panaivilai Colachel"
+              className="hero-featured-img"
+              style={{ y: imageParallaxY }}
             />
-            <div className="hero-image-overlay"></div>
-            
-            {/* Floating Trust Badge */}
+            <div className="hero-image-overlay" />
+
             <div className="hero-floating-badge">
-              <Trees className="floating-badge-icon" size={24} />
+              <Trees className="floating-badge-icon" size={20} />
               <div>
                 <span className="floating-badge-title">Quality Inspected</span>
-                <span className="floating-badge-sub">Teak, Vengai, Jackfruit & Neem</span>
+                <span className="floating-badge-sub">Teak, Vengai, Jackfruit &amp; Neem</span>
               </div>
             </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Hero Bottom Trust Bar (750ms delay) */}
-      <motion.div 
+      {/* Hero Bottom Trust Bar */}
+      <motion.div
         className="hero-trust-bar"
-        custom={0.75}
+        custom={0.48}
         initial="hidden"
         animate="visible"
         variants={itemVariants}
       >
         <div className="container trust-bar-grid">
           <div className="trust-bar-item">
-            <ShieldCheck size={20} className="trust-icon" />
+            <ShieldCheck size={19} className="trust-icon" />
             <div>
               <strong>Trusted Sourcing</strong>
               <p>Reliable local timber supplier</p>
             </div>
           </div>
           <div className="trust-bar-item">
-            <Trees size={20} className="trust-icon" />
+            <Trees size={19} className="trust-icon" />
             <div>
               <strong>Multiple Varieties</strong>
-              <p>Teak, Vengai, Jackfruit & Neem</p>
+              <p>Teak, Vengai, Jackfruit &amp; Neem</p>
             </div>
           </div>
           <div className="trust-bar-item">
-            <Truck size={20} className="trust-icon" />
+            <Truck size={19} className="trust-icon" />
             <div>
               <strong>Local Delivery</strong>
-              <p>Serving 629251 & surrounding areas</p>
+              <p>Serving 629251 &amp; surrounding areas</p>
             </div>
           </div>
           <div className="trust-bar-item">
-            <MapPin size={20} className="trust-icon" />
+            <MapPin size={19} className="trust-icon" />
             <div>
               <strong>Reasonable Pricing</strong>
-              <p>Direct yard rates for builders & owners</p>
+              <p>Direct yard rates for builders &amp; owners</p>
             </div>
           </div>
         </div>

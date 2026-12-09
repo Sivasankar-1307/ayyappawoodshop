@@ -3,55 +3,69 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, MessageSquare, Menu, X, ChevronRight } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/woodData';
 
+const NAV_LINKS = [
+  { name: 'Home', href: '#hero' },
+  { name: 'About Us', href: '#about' },
+  { name: 'Wood Varieties', href: '#varieties' },
+  { name: 'Why Us', href: '#why-us' },
+  { name: 'Shop Gallery', href: '#gallery' },
+  { name: 'Contact & Inquiry', href: '#contact' }
+];
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('#hero');
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      setIsScrolled(window.scrollY > 24);
+
+      const scrollMarker = window.scrollY + 140;
+      for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
+        const sectionEl = document.querySelector(NAV_LINKS[i].href);
+        if (sectionEl && sectionEl.offsetTop <= scrollMarker) {
+          setActiveSection(NAV_LINKS[i].href);
+          break;
+        }
       }
     };
-    window.addEventListener('scroll', handleScroll);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Prevent background scrolling when mobile menu is open
   useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
+
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
-    { name: 'Home', href: '#hero' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Wood Varieties', href: '#varieties' },
-    { name: 'Why Us', href: '#why-us' },
-    { name: 'Shop Gallery', href: '#gallery' },
-    { name: 'Reviews', href: '#reviews' },
-    { name: 'Delivery Area', href: '#delivery' },
-    { name: 'Contact & Inquiry', href: '#contact' },
-    { name: 'FAQ', href: '#faq' },
-  ];
-
-  const whatsappMessage = encodeURIComponent("Hello Ayyappa WoodShop, I would like to inquire about wood varieties and pricing.");
+  const whatsappMessage = encodeURIComponent(
+    'Hello Ayyappa WoodShop, I would like to inquire about wood varieties and pricing.'
+  );
   const whatsappUrl = `https://wa.me/91${BUSINESS_INFO.phoneNumbers[0].raw}?text=${whatsappMessage}`;
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    setActiveSection(href);
     const targetElement = document.querySelector(href);
     if (targetElement) {
-      const headerOffset = 85;
+      const headerOffset = 80;
       const elementPosition = targetElement.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -66,17 +80,17 @@ export default function Navbar() {
     <header className={`navbar-header ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
         {/* Brand Logo & Title */}
-        <a 
-          href="#hero" 
+        <a
+          href="#hero"
           onClick={(e) => handleNavClick(e, '#hero')}
-          className="navbar-brand" 
+          className="navbar-brand"
           aria-label="Ayyappa WoodShop Home"
         >
           <div className="logo-frame">
-            <img 
-              src="/assets/logo.jpeg" 
-              alt="Ayyappa WoodShop Logo" 
-              className="brand-logo-img" 
+            <img
+              src="/assets/logo.jpeg"
+              alt="Ayyappa WoodShop Logo"
+              className="brand-logo-img"
             />
           </div>
           <div className="brand-text">
@@ -88,53 +102,64 @@ export default function Navbar() {
         {/* Desktop Navigation Links */}
         <nav className="desktop-nav" aria-label="Main Navigation">
           <ul className="nav-list">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <a 
-                  href={link.href} 
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="nav-link"
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className={`nav-link ${isActive ? 'active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {link.name}
+                    {isActive && (
+                      <motion.span
+                        layoutId="activeNavUnderline"
+                        className="nav-link-underline"
+                        transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        {/* Desktop Quick Icon Actions (ONLY Icons as requested) */}
+        {/* Desktop Quick Icon Actions */}
         <div className="navbar-actions-desktop">
-          <a 
-            href={`tel:${BUSINESS_INFO.phoneNumbers[0].raw}`} 
+          <a
+            href={`tel:${BUSINESS_INFO.phoneNumbers[0].raw}`}
             className="phone-icon-btn"
             title={`Call Ayyappa WoodShop: ${BUSINESS_INFO.phoneNumbers[0].display}`}
             aria-label={`Call Ayyappa WoodShop ${BUSINESS_INFO.phoneNumbers[0].display}`}
           >
-            <Phone size={18} />
+            <Phone size={16} />
           </a>
-          <a 
+          <a
             href={whatsappUrl}
-            target="_blank" 
+            target="_blank"
             rel="noopener noreferrer"
             className="wa-icon-btn"
             title="Chat on WhatsApp"
             aria-label="WhatsApp Inquiry"
           >
-            <MessageSquare size={18} />
+            <MessageSquare size={16} />
           </a>
         </div>
 
         {/* Mobile Header Quick Actions & Hamburger Menu Trigger */}
         <div className="mobile-header-actions">
-          <a 
-            href={`tel:${BUSINESS_INFO.phoneNumbers[0].raw}`} 
+          <a
+            href={`tel:${BUSINESS_INFO.phoneNumbers[0].raw}`}
             className="mobile-quick-call-icon"
             title={`Call Ayyappa WoodShop: ${BUSINESS_INFO.phoneNumbers[0].display}`}
             aria-label="Call Ayyappa WoodShop"
           >
-            <Phone size={18} />
+            <Phone size={16} />
           </a>
-          <a 
+          <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -142,16 +167,16 @@ export default function Navbar() {
             title="WhatsApp Inquiry"
             aria-label="WhatsApp Inquiry"
           >
-            <MessageSquare size={18} />
+            <MessageSquare size={16} />
           </a>
 
-          <button 
+          <button
             className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
@@ -159,7 +184,7 @@ export default function Navbar() {
       {/* Mobile Navigation Drawer Overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
+          <motion.div
             className="mobile-drawer-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -167,12 +192,12 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
             onClick={() => setMobileMenuOpen(false)}
           >
-            <motion.div 
+            <motion.div
               className="mobile-drawer"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mobile-drawer-header">
@@ -183,45 +208,45 @@ export default function Navbar() {
                     <p className="mobile-brand-sub">Panaivilai, Colachel • 629251</p>
                   </div>
                 </div>
-                <button 
+                <button
                   className="mobile-close-btn"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close menu"
                 >
-                  <X size={24} />
+                  <X size={18} />
                 </button>
               </div>
 
               <ul className="mobile-nav-list">
-                {navLinks.map((link) => (
+                {NAV_LINKS.map((link) => (
                   <li key={link.name}>
-                    <a 
-                      href={link.href} 
+                    <a
+                      href={link.href}
                       className="mobile-nav-link"
                       onClick={(e) => handleNavClick(e, link.href)}
                     >
                       <span>{link.name}</span>
-                      <ChevronRight size={18} className="link-arrow" />
+                      <ChevronRight size={16} className="link-arrow" />
                     </a>
                   </li>
                 ))}
               </ul>
 
               <div className="mobile-drawer-footer">
-                <a 
+                <a
                   href={`tel:${BUSINESS_INFO.phoneNumbers[0].raw}`}
                   className="mobile-call-btn"
                 >
-                  <Phone size={18} />
+                  <Phone size={16} />
                   <span>Call {BUSINESS_INFO.phoneNumbers[0].display}</span>
                 </a>
-                <a 
+                <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mobile-wa-btn"
                 >
-                  <MessageSquare size={18} />
+                  <MessageSquare size={16} />
                   <span>WhatsApp Inquiry</span>
                 </a>
               </div>
