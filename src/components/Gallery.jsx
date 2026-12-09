@@ -40,7 +40,13 @@ export default function Gallery() {
   return (
     <section id="gallery" className="gallery-section">
       <div className="container">
-        <div className="section-header-center">
+        <motion.div
+          className="section-header-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="section-tag">
             <Camera size={14} />
             <span>Inside Our Shop</span>
@@ -49,7 +55,7 @@ export default function Gallery() {
           <p className="section-subtitle">
             Authentic photos from our Ayyappa Wood Shop Panaivilai yard showcasing log stock, sawn planks, sawmill operations, and timber quality.
           </p>
-        </div>
+        </motion.div>
 
         {/* Filter & View Mode Controls */}
         <div className="gallery-controls-bar">
@@ -167,15 +173,17 @@ export default function Gallery() {
       )}
 
       {/* Lightbox Modal Viewer */}
-      {lightboxIndex !== null && (
-        <LightboxModal
-          images={filteredImages}
-          activeIndex={lightboxIndex}
-          onClose={handleCloseLightbox}
-          onPrev={handlePrevImage}
-          onNext={handleNextImage}
-        />
-      )}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <LightboxModal
+            images={filteredImages}
+            activeIndex={lightboxIndex}
+            onClose={handleCloseLightbox}
+            onPrev={handlePrevImage}
+            onNext={handleNextImage}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

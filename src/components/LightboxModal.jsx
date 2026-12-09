@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function LightboxModal({ images, activeIndex, onClose, onPrev, onNext }) {
   const activeImage = images[activeIndex];
@@ -14,14 +15,24 @@ export default function LightboxModal({ images, activeIndex, onClose, onPrev, on
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
   }, [onClose, onPrev, onNext]);
 
   if (!activeImage) return null;
 
   return (
-    <div className="lightbox-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Image Lightbox Viewer">
+    <motion.div
+      className="lightbox-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image Lightbox Viewer"
+    >
       <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
         {/* Top Header Controls */}
         <div className="lightbox-header">
@@ -32,34 +43,41 @@ export default function LightboxModal({ images, activeIndex, onClose, onPrev, on
             <span className="lightbox-title">{activeImage.title}</span>
           </div>
           <button className="lightbox-close-btn" onClick={onClose} aria-label="Close lightbox">
-            <X size={24} />
+            <X size={20} />
           </button>
         </div>
 
         {/* Main Image View */}
         <div className="lightbox-stage">
-          <button 
-            className="lightbox-nav-btn prev" 
-            onClick={onPrev} 
+          <button
+            className="lightbox-nav-btn prev"
+            onClick={onPrev}
             aria-label="Previous image"
           >
-            <ChevronLeft size={28} />
+            <ChevronLeft size={24} />
           </button>
 
           <div className="lightbox-image-container">
-            <img 
-              src={activeImage.url} 
-              alt={activeImage.title} 
-              className="lightbox-img" 
-            />
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeImage.url}
+                src={activeImage.url}
+                alt={activeImage.title}
+                className="lightbox-img"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </AnimatePresence>
           </div>
 
-          <button 
-            className="lightbox-nav-btn next" 
-            onClick={onNext} 
+          <button
+            className="lightbox-nav-btn next"
+            onClick={onNext}
             aria-label="Next image"
           >
-            <ChevronRight size={28} />
+            <ChevronRight size={24} />
           </button>
         </div>
 
@@ -69,6 +87,6 @@ export default function LightboxModal({ images, activeIndex, onClose, onPrev, on
           <span className="lightbox-category">{activeImage.category}</span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

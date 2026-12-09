@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, MessageSquare, Navigation, ExternalLink, Heart } from 'lucide-react';
+import { MapPin, Phone, MessageSquare, Navigation, ExternalLink } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/woodData';
 
 export default function Footer() {
@@ -11,19 +11,19 @@ export default function Footer() {
           <div className="map-wrapper-card">
             <div className="map-info-banner">
               <div className="map-banner-header">
-                <MapPin size={24} className="icon-gold" />
+                <MapPin size={22} className="icon-gold" />
                 <div>
                   <h3 className="map-banner-title">Visit Our Timber Shop Yard</h3>
                   <p className="map-banner-address">{BUSINESS_INFO.location.fullAddress}</p>
                 </div>
               </div>
-              <a 
+              <a
                 href={BUSINESS_INFO.location.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary map-directions-btn"
               >
-                <Navigation size={18} />
+                <Navigation size={16} />
                 <span>Get Directions on Google Maps</span>
                 <ExternalLink size={14} />
               </a>
@@ -36,7 +36,7 @@ export default function Footer() {
                 src="https://maps.google.com/maps?q=56MR%2BVWQ,%20Panavilai,%20Colachel,%20Tamil%20Nadu%20629251&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="320"
-                style={{ border: 0, filter: 'contrast(1.05) saturate(0.95)' }}
+                style={{ border: 0 }}
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -72,10 +72,7 @@ export default function Footer() {
               <li><a href="#varieties">Wood Varieties</a></li>
               <li><a href="#why-us">Why Choose Us</a></li>
               <li><a href="#gallery">Shop Gallery</a></li>
-              <li><a href="#reviews">Customer Feedback</a></li>
-              <li><a href="#delivery">Delivery Area</a></li>
-              <li><a href="#contact">Contact & Inquiry</a></li>
-              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact">Contact &amp; Inquiry</a></li>
             </ul>
           </div>
 
@@ -97,12 +94,12 @@ export default function Footer() {
             <h4 className="footer-heading">Shop Contact</h4>
             <div className="footer-contact-items">
               <div className="footer-contact-row">
-                <MapPin size={18} className="footer-icon" />
+                <MapPin size={17} className="footer-icon" />
                 <span>56MR+VWQ, Panavilai, Colachel, Tamil Nadu 629251</span>
               </div>
 
               <div className="footer-contact-row">
-                <Phone size={18} className="footer-icon" />
+                <Phone size={17} className="footer-icon" />
                 <div>
                   <a href={`tel:${BUSINESS_INFO.phoneNumbers[0].raw}`}>{BUSINESS_INFO.phoneNumbers[0].display}</a>
                   {' / '}
@@ -111,8 +108,8 @@ export default function Footer() {
               </div>
 
               <div className="footer-contact-row">
-                <MessageSquare size={18} className="footer-icon wa" />
-                <a 
+                <MessageSquare size={17} className="footer-icon wa" />
+                <a
                   href={`https://wa.me/91${BUSINESS_INFO.phoneNumbers[0].raw}`}
                   target="_blank"
                   rel="noopener noreferrer"
